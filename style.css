@@ -1,6 +1,10 @@
+h1 {
+    text-align: center;
+}
 
 body {
     min-width: 100vw;
     min-height: 100vh;
     margin: 0;
+    background-color: rgb(216, 216, 216);
 }

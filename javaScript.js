@@ -4,48 +4,20 @@ const button = document.querySelector("button");
 
 // this function will clone the number of divs = side * side
 function squareBoxes(number) {
-    for (let i = number; 0 < i; i--) {
+    for (let i = number * number; 0 < i; i--) {
         let divClone = div.cloneNode(true);
         main.appendChild(divClone);
         divClone.style.cssText = `
             display: flex;
-            flex: 1;
-            min-width: 10px;
-            min-height: 10px;
+            width: ${100/number}%;
+            height:auto;
+            aspect-ratio: 1 / 1;
         `;
         divClone.addEventListener('mouseover', () => {
-        divClone.style.cssText = `
-            display: flex;
-            flex: 1;
-            min-width: 10px;
-            min-height: 10px;
-            background-color: ${getRandomColor()};
-            transition: background-color 0.4s linear;
-        `})
-    }
-    // the second part of function rapresent the multiplication
-    const nodeList = document.querySelectorAll('div');
-    const arrBoxes = Array.from(nodeList);
-    for (let i = (arrBoxes.length * arrBoxes.length); i > arrBoxes.length; i--) {
-        let divClone = div.cloneNode(true);
-        main.appendChild(divClone);
-        divClone.style.cssText = `
-            display: flex;
-            flex: 1;
-            min-width: 10px;
-            min-height: 10px;
-        `;
-        divClone.addEventListener('mouseover', () => {
-        divClone.style.cssText = `
-            display: flex;
-            flex: 1;
-            min-width: 10px;
-            min-height: 10px;
-            background-color: ${getRandomColor()};
-            transition: background-color 0.4s linear;
-        `})
-    }
-        
+        divClone.style.transition = "background-color 1s";
+        divClone.style.backgroundColor = getRandomColor();
+        })
+    }  
 }
 
 squareBoxes(16);
@@ -63,10 +35,14 @@ main.style.cssText = `
     display: flex;
     align-items: stretch;
     flex-wrap: wrap;
-    width: 700px;
-    height: 700px;
+    min-width: 10px;
+    min-height: 10px;
+    max-width: 900px;
+    max-height: 900px;
+    aspect-ratio: 1 / 1;
     margin: auto;
     border: 1px solid black;
+    background-color: white;
 `;
 
 button.style.cssText = `
