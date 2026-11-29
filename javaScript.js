@@ -8,14 +8,19 @@ function squareBoxes(number) {
         let divClone = div.cloneNode(true);
         main.appendChild(divClone);
         divClone.style.cssText = `
-            display: flex;
             width: ${100/number}%;
             height:auto;
             aspect-ratio: 1 / 1;
         `;
+        let currentBright = 100;
+            function decreaseBright(num) {
+                currentBright -= num;
+                divClone.style.filter =`brightness(${currentBright}%)`
+            }
         divClone.addEventListener('mouseover', () => {
-        divClone.style.transition = "background-color 1s";
-        divClone.style.backgroundColor = getRandomColor();
+            divClone.style.transition = "background-color .4s";
+            divClone.style.backgroundColor = getRandomColor();
+            decreaseBright(10);
         })
     }  
 }
